@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delish Cafe — Function Junction, Whistler</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Caveat:wght@500;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --charcoal:#2B2622;
+    --paper:#F7F2E9;
+    --butter:#E8B14C;
+    --rust:#A8542E;
+    --pine:#45563B;
+    --chalk:#ECEAE3;
+    --line: rgba(247,242,233,0.14);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--charcoal);
+    font-family:'Work Sans', sans-serif;
+    font-weight:400;
+    line-height:1.55;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{font-family:'Fraunces', serif; font-weight:600; letter-spacing:-0.01em;}
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+
+  .wrap{max-width:1080px; margin:0 auto; padding:0 28px;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    background:rgba(43,38,34,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    padding-top:16px; padding-bottom:16px;
+  }
+  .brand{color:var(--paper); font-family:'Fraunces',serif; font-size:1.25rem; font-weight:700;}
+  .brand em{color:var(--butter); font-style:normal;}
+  .navlinks{display:flex; gap:28px;}
+  .navlinks a{color:var(--chalk); font-size:0.92rem; font-weight:500; transition:color .2s;}
+  .navlinks a:hover, .navlinks a:focus-visible{color:var(--butter); outline:none;}
+  .navlinks a:focus-visible{text-decoration:underline;}
+  @media (max-width:640px){ .navlinks{display:none;} }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:var(--charcoal);
+    color:var(--paper);
+    padding:152px 0 96px;
+    position:relative;
+    overflow:hidden;
+  }
+  .wood{
+    position:absolute; inset:0; opacity:0.35; mix-blend-mode:overlay; pointer-events:none;
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1.2fr 0.8fr; gap:48px; align-items:center; position:relative; z-index:2;
+  }
+  @media (max-width:760px){ .hero-grid{grid-template-columns:1fr;} }
+
+  .eyebrow{
+    color:var(--butter); font-size:0.82rem; letter-spacing:0.14em; text-transform:uppercase;
+    font-weight:600; margin-bottom:18px; display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:""; width:24px; height:1px; background:var(--butter); display:inline-block;}
+
+  .hero h1{
+    font-size:clamp(2.4rem, 5.6vw, 4rem);
+    line-height:1.02;
+    margin-bottom:22px;
+  }
+  .hero h1 .script{
+    font-family:'Caveat', cursive; font-weight:700; color:var(--butter);
+    font-size:1.15em; display:inline-block; transform:rotate(-2deg);
+  }
+  .hero p.lede{
+    font-size:1.12rem; color:var(--chalk); opacity:0.88; max-width:440px; margin-bottom:34px;
+  }
+  .hero-cta{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    display:inline-block; padding:13px 26px; border-radius:3px; font-weight:600; font-size:0.95rem;
+    transition: transform .15s ease, background .2s ease;
+  }
+  .btn-primary{background:var(--butter); color:var(--charcoal);}
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-ghost{border:1px solid var(--line); color:var(--paper);}
+  .btn-ghost:hover{border-color:var(--butter); color:var(--butter);}
+
+  .steam-card{
+    background:var(--paper); color:var(--charcoal); border-radius:4px; padding:30px 26px;
+    position:relative; box-shadow:0 30px 60px -20px rgba(0,0,0,0.5);
+    transform:rotate(1.2deg);
+  }
+  .steam-card .stars{color:var(--rust); font-size:0.95rem; margin-bottom:10px; letter-spacing:2px;}
+  .steam-card p{font-size:1.02rem; font-family:'Fraunces',serif; font-style:italic; font-weight:500; margin-bottom:14px;}
+  .steam-card .who{font-family:'Work Sans',sans-serif; font-style:normal; font-size:0.82rem; color:var(--rust); font-weight:600; text-transform:uppercase; letter-spacing:0.06em;}
+  .cup{position:absolute; top:-18px; right:24px; width:34px; height:34px;}
+  .steamline{
+    position:absolute; width:2px; background:var(--chalk); opacity:0.5; border-radius:2px;
+    animation: rise 3.2s ease-in-out infinite;
+  }
+  @media (prefers-reduced-motion: reduce){ .steamline{animation:none;} }
+  @keyframes rise{
+    0%{ transform: translateY(0) scaleY(1); opacity:0.5;}
+    50%{ transform: translateY(-14px) scaleY(1.3); opacity:0.15;}
+    100%{ transform: translateY(-26px) scaleY(0.6); opacity:0;}
+  }
+
+  /* ---------- STRIP ---------- */
+  .strip{
+    background:var(--pine); color:var(--paper);
+    padding:14px 0;
+  }
+  .strip .wrap{
+    display:flex; gap:36px; justify-content:center; flex-wrap:wrap;
+    font-size:0.86rem; letter-spacing:0.04em; font-weight:500;
+  }
+  .strip span{display:flex; align-items:center; gap:8px;}
+  .dot{width:5px; height:5px; border-radius:50%; background:var(--butter); display:inline-block;}
+
+  /* ---------- SECTION HEADERS ---------- */
+  section{padding:88px 0;}
+  .section-head{max-width:600px; margin-bottom:48px;}
+  .section-head .eyebrow{color:var(--rust);}
+  .section-head .eyebrow::before{background:var(--rust);}
+  .section-head h2{font-size:clamp(1.9rem, 4vw, 2.6rem); color:var(--charcoal);}
+
+  /* ---------- ABOUT ---------- */
+  .about{background:var(--paper);}
+  .about-grid{display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:start;}
+  @media (max-width:760px){.about-grid{grid-template-columns:1fr;}}
+  .about p{margin-bottom:16px; font-size:1.02rem;}
+  .about .pull{
+    font-family:'Fraunces',serif; font-style:italic; font-size:1.4rem; font-weight:500;
+    border-left:3px solid var(--rust); padding-left:20px; color:var(--charcoal);
+  }
+
+  /* ---------- CHALKBOARD MENU (signature element) ---------- */
+  .board-section{background:var(--charcoal); color:var(--paper);}
+  .board-section .section-head .eyebrow{color:var(--butter);}
+  .board-section .section-head .eyebrow::before{background:var(--butter);}
+  .board-section .section-head h2{color:var(--paper);}
+  .board-section .section-head p{color:var(--chalk); opacity:0.8; margin-top:10px; font-size:0.98rem;}
+
+  .board{
+    background:
+      radial-gradient(ellipse at 20% 20%, rgba(255,255,255,0.025), transparent 50%),
+      radial-gradient(ellipse at 80% 80%, rgba(255,255,255,0.02), transparent 50%),
+      #1F2421;
+    border:10px solid #5b4632;
+    border-image: linear-gradient(135deg,#6b5640,#3f3122,#6b5640) 1;
+    border-radius:2px;
+    padding:38px 36px;
+    box-shadow: inset 0 0 60px rgba(0,0,0,0.5);
+  }
+  .board-title{
+    font-family:'Caveat', cursive; font-weight:700; font-size:2.1rem; color:var(--chalk);
+    text-align:center; margin-bottom:6px; transform:rotate(-1deg);
+  }
+  .board-sub{
+    text-align:center; font-size:0.78rem; letter-spacing:0.16em; text-transform:uppercase;
+    color:var(--butter); opacity:0.85; margin-bottom:26px;
+  }
+  .board-cols{display:grid; grid-template-columns:1fr 1fr; gap:30px 50px;}
+  @media (max-width:640px){.board-cols{grid-template-columns:1fr;}}
+  .board-col h4{
+    font-family:'Caveat', cursive; font-weight:700; font-size:1.3rem; color:var(--butter);
+    margin-bottom:14px; border-bottom:1px dashed rgba(236,234,227,0.25); padding-bottom:8px;
+  }
+  .board-item{
+    display:flex; justify-content:space-between; gap:14px;
+    font-family:'Caveat', cursive; font-size:1.18rem; color:var(--chalk);
+    padding:5px 0;
+  }
+  .board-item .desc{font-family:'Work Sans',sans-serif; font-size:0.78rem; color:var(--chalk); opacity:0.55; display:block; font-weight:400;}
+  .board-item .price{color:var(--butter); white-space:nowrap; font-weight:700;}
+  .board-note{
+    text-align:center; margin-top:26px; font-size:0.82rem; color:var(--chalk); opacity:0.6;
+    font-family:'Work Sans',sans-serif;
+  }
+
+  /* ---------- CATERING ---------- */
+  .catering{background:var(--rust); color:var(--paper);}
+  .catering .wrap{display:grid; grid-template-columns:1.3fr 1fr; gap:40px; align-items:center;}
+  @media (max-width:760px){.catering .wrap{grid-template-columns:1fr;}}
+  .catering .eyebrow{color:var(--butter);}
+  .catering .eyebrow::before{background:var(--butter);}
+  .catering h2{color:var(--paper); font-size:clamp(1.7rem,4vw,2.3rem); margin-bottom:14px;}
+  .catering p{opacity:0.92; max-width:440px;}
+  .catering .btn-primary{background:var(--charcoal); color:var(--paper);}
+
+  /* ---------- VISIT / HOURS ---------- */
+  .visit{background:var(--paper);}
+  .visit-grid{display:grid; grid-template-columns:1fr 1fr; gap:50px;}
+  @media (max-width:760px){.visit-grid{grid-template-columns:1fr;}}
+  .info-card{
+    background:var(--chalk); border-radius:4px; padding:30px 28px;
+  }
+  .info-card h3{font-size:1.05rem; margin-bottom:16px; color:var(--rust);}
+  .hours-row{
+    display:flex; justify-content:space-between; padding:7px 0;
+    border-bottom:1px solid rgba(43,38,34,0.08); font-size:0.94rem;
+  }
+  .hours-row:last-child{border-bottom:none;}
+  .hours-row .day{font-weight:600;}
+  .hours-row.closed{opacity:0.45;}
+  .contact-line{display:flex; gap:10px; align-items:baseline; margin-bottom:10px; font-size:0.96rem;}
+  .contact-line .lbl{font-weight:600; color:var(--rust); min-width:70px;}
+
+  .map-frame{
+    border-radius:4px; overflow:hidden; height:100%; min-height:280px;
+    border:1px solid rgba(43,38,34,0.1);
+  }
+  .map-frame iframe{width:100%; height:100%; min-height:280px; border:0; display:block;}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--charcoal); color:var(--chalk); padding:40px 0 28px;}
+  footer .wrap{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;}
+  footer .brand{font-size:1.05rem;}
+  footer .fine{font-size:0.78rem; opacity:0.55; max-width:480px; text-align:right;}
+  @media (max-width:640px){ footer .fine{text-align:left;} }
+
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">Delish <em>Cafe</em></a>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#menu">Menu</a>
+      <a href="#catering">Catering</a>
+      <a href="#visit">Visit</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Function Junction · Whistler, BC</p>
+      <h1>It's all good <span class="script">here.</span></h1>
+      <p class="lede">A locals' breakfast &amp; lunch spot tucked into Function Junction — fresh, generous, and unfussy, with a fine-dining touch hiding behind a cafe name.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="tel:6049353005">Call (604) 935-3005</a>
+        <a class="btn btn-ghost" href="#menu">See the board</a>
+      </div>
+    </div>
+    <div class="steam-card">
+      <div class="cup">
+        <span class="steamline" style="left:8px; top:0; height:16px; animation-delay:0s;"></span>
+        <span class="steamline" style="left:18px; top:0; height:20px; animation-delay:0.6s;"></span>
+        <span class="steamline" style="left:28px; top:0; height:14px; animation-delay:1.1s;"></span>
+      </div>
+      <div class="stars">★★★★★</div>
+      <p>"Best meal in Whistler!"</p>
+      <div class="who">— Google review</div>
+    </div>
+  </div>
+</header>
+
+<div class="strip">
+  <div class="wrap">
+    <span><span class="dot"></span> 4.6 average rating</span>
+    <span><span class="dot"></span> Open Mon–Fri, 8am–3pm</span>
+    <span><span class="dot"></span> 1380 Alpha Lake Rd</span>
+    <span><span class="dot"></span> Catering available</span>
+  </div>
+</div>
+
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div>
+      <p class="eyebrow">The Short Story</p>
+      <h2 style="margin-bottom:18px;">Easy to miss, hard to forget</h2>
+      <p>Tucked into Function Junction, Delish isn't on the way to anywhere — most people find it by accident, on a tip from a friend, or because they got lost looking for somewhere else. Then they keep coming back.</p>
+      <p>It's run like a neighbourhood kitchen more than a quick-stop cafe: a warm, wood-lined room, a menu that leans into real comfort food, and a kitchen that treats a grilled cheese with the same care as a sit-down lunch.</p>
+    </div>
+    <div class="pull">
+      "everything was tasty and fresh"
+      <div style="font-family:'Work Sans',sans-serif; font-style:normal; font-size:0.78rem; color:var(--rust); font-weight:600; text-transform:uppercase; letter-spacing:0.06em; margin-top:14px;">— Tripadvisor review</div>
+    </div>
+  </div>
+</section>
+
+<section class="board-section" id="menu">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">From The Board</p>
+      <h2>What people order on repeat</h2>
+      <p>Straight off the menu board — fryer favourites and fresh-made soups &amp; salads, plus the full coffee bar.</p>
+    </div>
+
+    <div class="board">
+      <div class="board-title">Today at Delish</div>
+      <div class="board-sub">Breakfast · Lunch · Mon–Fri</div>
+      <div class="board-cols">
+        <div class="board-col">
+          <h4>From The Fryer</h4>
+          <div class="board-item"><span>Fries</span><span class="price">$5.95</span></div>
+          <div class="board-item"><span>Chicken Strips</span><span class="price">$10.95</span></div>
+          <div class="board-item"><span>Add Fries</span><span class="price">$14.95</span></div>
+          <div class="board-item"><span>Poutine</span><span class="price">$10.95</span></div>
+          <div class="board-item"><span>Waffle Yam Fries</span><span class="price">$7.95</span></div>
+          <div class="board-item"><span>Hash Browns</span><span class="price">$7.95</span></div>
+          <div class="board-item"><span>6pc Moz. Sticks</span><span class="price">$9.95</span></div>
+          <div class="board-item"><span>Onion Rings</span><span class="price">$8.95</span></div>
+          <div class="board-item"><span>Jalapeño Poppers</span><span class="price">$8.95</span></div>
+          <div class="board-item"><span>Caulifl. Bites</span><span class="price">$9.95</span></div>
+          <div class="board-item"><span>Deep Fr. Pickles</span><span class="price">$9.95</span></div>
+        </div>
+        <div class="board-col">
+          <h4>From The Cabinet</h4>
+          <div class="board-item"><span>Salad<span class="desc">small</span></span><span class="price">$5.95</span></div>
+          <div class="board-item"><span>Salad<span class="desc">large</span></span><span class="price">$7.95</span></div>
+          <div class="board-item"><span>Soup, Veg<span class="desc">small</span></span><span class="price">$7.75</span></div>
+          <div class="board-item"><span>Soup, Veg<span class="desc">large</span></span><span class="price">$8.75</span></div>
+          <div class="board-item"><span>Soup, Meat<span class="desc">small</span></span><span class="price">$8.75</span></div>
+          <div class="board-item"><span>Soup, Meat<span class="desc">large</span></span><span class="price">$9.75</span></div>
+          <div class="board-item"><span>Soup<span class="desc">by the cup</span></span><span class="price">$4.95</span></div>
+          <h4 style="margin-top:18px;">Coffee &amp; Tea</h4>
+          <div class="board-item"><span>Brewed Coffee, Americano, Latte, Cappuccino, Espresso, Mocha, Hot Choc, Tea, Matcha, London Fog<span class="desc">ask about sizes &amp; add a double shot</span></span></div>
+        </div>
+      </div>
+      <div class="board-note">For daily specials, see the menu board · "Some of the best brekky in Whistler!" — Wanderlog review</div>
+    </div>
+  </div>
+</section>
+
+<section class="catering" id="catering">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Also From Delish</p>
+      <h2>Catering, made deliciously easy</h2>
+      <p>The same kitchen behind your lunch run also caters offices, events, and gatherings around Whistler — same fresh, generous approach, scaled up for a crowd.</p>
+    </div>
+    <div>
+      <a class="btn btn-primary" href="tel:6049353005">Enquire about catering</a>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Find Us</p>
+      <h2>Function Junction, Whistler</h2>
+    </div>
+    <div class="visit-grid">
+      <div>
+        <div class="info-card" style="margin-bottom:20px;">
+          <h3>Hours</h3>
+          <div class="hours-row"><span class="day">Monday</span><span>8am – 3pm</span></div>
+          <div class="hours-row"><span class="day">Tuesday</span><span>8am – 3pm</span></div>
+          <div class="hours-row"><span class="day">Wednesday</span><span>8am – 3pm</span></div>
+          <div class="hours-row"><span class="day">Thursday</span><span>8am – 3pm</span></div>
+          <div class="hours-row"><span class="day">Friday</span><span>8am – 3pm</span></div>
+          <div class="hours-row closed"><span class="day">Saturday</span><span>Closed</span></div>
+          <div class="hours-row closed"><span class="day">Sunday</span><span>Closed</span></div>
+        </div>
+        <div class="info-card">
+          <h3>Contact</h3>
+          <div class="contact-line"><span class="lbl">Address</span><span>1380 Alpha Lake Rd, Whistler, BC V0N 1B1</span></div>
+          <div class="contact-line"><span class="lbl">Phone</span><a href="tel:6049353005">(604) 935-3005</a></div>
+          <div class="contact-line"><span class="lbl">Area</span><span>Function Junction</span></div>
+        </div>
+      </div>
+      <div class="map-frame">
+        <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=1380+Alpha+Lake+Rd,+Whistler,+BC&output=embed"
+          allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" style="flex-direction:column; align-items:flex-start; gap:18px;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; width:100%; flex-wrap:wrap; gap:16px;">
+      <div>
+        <div class="brand" style="margin-bottom:10px;">Delish <em style="color:var(--butter); font-style:normal;">Cafe</em></div>
+        <div style="font-size:0.9rem; opacity:0.85; line-height:1.7;">
+          <div>1380 Alpha Lake Rd, Whistler, BC V0N 1B1</div>
+          <div><a href="tel:6049353005" style="opacity:0.9;">(604) 935-3005</a></div>
+        </div>
+      </div>
+      <div class="fine">Concept site for demonstration purposes — built from publicly available reviews and listings. Menu, pricing, and hours to be confirmed with the cafe before publishing.</div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
